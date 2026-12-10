@@ -1,0 +1,40 @@
+name: Website checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    # Static page only. This workflow never deploys anything.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (git only; the organisation allows no third-party actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Node.js 24 (pinned, checksum-verified)
+        run: bash .github/ci/tools.sh node
+      - name: Truthful-content rules (identity, links, resources, claims)
+        run: npm run check
+      - name: The rules reject what they must (9)
+        run: npm test
+      - run: npm run check:links
+      - run: npx -y prettier@3.8.1 --check .
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (git only; the organisation allows no third-party actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: gitleaks 8.24.3 (pinned, checksum-verified)
+        run: bash .github/ci/tools.sh gitleaks
+      - name: Secret scan of the full history
+        run: gitleaks git --redact --exit-code 1

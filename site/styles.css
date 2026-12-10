@@ -1,0 +1,134 @@
+:root {
+  --majorelle: #3d35b5;
+  --stone: #eceef1;
+  --ink: #16181d;
+  --slate: #566170;
+  --saffron: #d99a1e;
+  --paper: #ffffff;
+  color-scheme: light dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--stone);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    sans-serif;
+  font-size: 106.25%;
+  line-height: 1.55;
+}
+body {
+  margin: 0;
+}
+main,
+footer {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+main {
+  padding-top: clamp(3rem, 10vw, 7rem);
+}
+.tifinagh {
+  margin: 0;
+  font-family:
+    "Noto Sans Tifinagh", "Ebrima", "Segoe UI Historic", system-ui, sans-serif;
+  font-size: clamp(4.5rem, 19vw, 10.5rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--majorelle);
+}
+h1 {
+  margin: 1.25rem 0 0;
+  font-size: 1.6rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.origin {
+  margin: 0.25rem 0 0;
+  color: var(--slate);
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0 0 0.5rem;
+}
+.intro {
+  margin-top: 4rem;
+}
+.intro p {
+  margin: 0;
+}
+.status {
+  margin-top: 3.5rem;
+}
+.warning {
+  margin: 0 0 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--saffron);
+  font-weight: 550;
+}
+.ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.ledger ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.ledger li + li {
+  margin-top: 0.4rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 3.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--slate) 35%, transparent);
+}
+a {
+  color: var(--majorelle);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+footer {
+  margin-top: 5rem;
+  padding-bottom: 3rem;
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+@media (max-width: 40rem) {
+  .ledger {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stone: #15171c;
+    --ink: #e7e9ee;
+    --slate: #a2abb8;
+    --majorelle: #a9a3ff;
+  }
+}
